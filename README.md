@@ -95,11 +95,12 @@ LoopBehind/
 If you find this work helpful, please consider citing our paper:
 
 ```bibtex
-@article{gong2026loopbehind,
-  title   = {Loop Behind: Rethinking Where Extra Loops Pay Off in Looped Language Models},
-  author  = {Gong, Xijie and Wang, Tonghan},
-  year    = {2026},
-  url     = {https://xijiegong.com/loopbehind.pdf}
+@misc{gong2026loopbehind,
+  title  = {{Loop Behind}: Rethinking Where Extra Loops Pay Off in Looped Language Models},
+  author = {Xijie Gong and Tonghan Wang},
+  year   = {2026},
+  note   = {Preprint},
+  url    = {https://xijiegong.com/loopbehind.pdf}
 }
 ```
 
