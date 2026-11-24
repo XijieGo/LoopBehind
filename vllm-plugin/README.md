@@ -1,7 +1,10 @@
-# `loop-behind` — Loop-Behind (`LB-K`) Wavefront Execution for Looped Transformers on vLLM
+# `loop-behind` — vLLM Plugin for Loop-Behind (`LB-K`) & Self-Speculative Decoding
 
+[![Paper](https://img.shields.io/badge/Paper-PDF-b31b1b.svg)](https://xijiegong.com/loopbehind.pdf)
 [![License: Apache-2.0](https://img.shields.io/badge/License-Apache--2.0-blue.svg)](LICENSE)
 [![Python 3.10+](https://img.shields.io/badge/python-3.10+-blue.svg)](pyproject.toml)
+
+Official vLLM deployment plugin for **[Loop Behind: Rethinking Where Extra Loops Pay Off in Looped Language Models](https://xijiegong.com/loopbehind.pdf)** (*Xijie Gong, Tonghan Wang*).
 
 **Loop-Behind (`LB-K`)** accelerates recurrent / looped Transformers (e.g., [Dory-4B](https://huggingface.co/nvidia/NVIDIA-Nemotron-Labs-Dory1.0-4B-BF16)) on **stock vLLM** by pipelining $K-1$ in-flight pending tokens with 1 newly admitted token in a single wavefront pass.
 
