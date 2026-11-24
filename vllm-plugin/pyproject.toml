@@ -1,0 +1,70 @@
+[build-system]
+requires = ["setuptools>=77.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "loop-behind"
+version = "0.1.0"
+description = "Loop-Behind (LB-K) Wavefront Execution and Self-Speculative Decoding for Looped Transformers on vLLM"
+readme = "README.md"
+license = "Apache-2.0"
+license-files = ["LICENSE"]
+requires-python = ">=3.10"
+keywords = [
+    "vllm",
+    "looped-transformer",
+    "dory",
+    "loop-behind",
+    "wavefront",
+    "speculative-decoding",
+    "self-speculative",
+    "llm-inference",
+]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "Intended Audience :: Science/Research",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+]
+dependencies = [
+    "numpy>=1.24",
+]
+
+[project.optional-dependencies]
+vllm = [
+    "torch>=2.6",
+    "triton>=3.0",
+    "vllm>=0.26.0",
+]
+dev = [
+    "pytest>=7.4",
+    "ruff>=0.4",
+    "build>=1.2",
+    "twine>=5.0",
+]
+
+[project.scripts]
+loop-behind = "loop_behind.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/XijieGo/LoopBehind"
+Repository = "https://github.com/XijieGo/LoopBehind"
+Issues = "https://github.com/XijieGo/LoopBehind/issues"
+
+[project.entry-points."vllm.general_plugins"]
+loop_behind = "loop_behind.plugin:register"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"

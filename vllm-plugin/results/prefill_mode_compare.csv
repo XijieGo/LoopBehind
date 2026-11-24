@@ -1,0 +1,25 @@
+context,batch,method,kind,loops,kv_policy,compile_mode,graph_mode,async_scheduling,lb_sparse,repeats,med_tok_s,tok_s_mean,tok_s_sd,rel_time_vs_l1,median_step_ms,used_kv_gib,rel_kv_vs_l1,mfu_pct,mbu_pct,prefill_s,notes
+8192,32,l1_async,loop,1,last_loop,3,FULL_DECODE_ONLY,True,full_attn,2,3615.858,3634.662,59.408,1.0,8.851,12.5865,1.0,3.29,70.01,4.03,-
+8192,32,l2_async,loop,2,last_loop,3,FULL_DECODE_ONLY,True,full_attn,2,2359.174,2367.977,43.084,1.5327,13.566,12.5865,1.0,3.24,70.13,6.11,-
+8192,32,l3_async,loop,3,last_loop,3,FULL_DECODE_ONLY,True,full_attn,2,1767.269,1772.655,6.162,2.046,18.107,12.5865,1.0,3.25,70.85,8.68,-
+8192,32,l4_async,loop,4,last_loop,3,FULL_DECODE_ONLY,True,full_attn,2,1387.695,1391.914,24.805,2.6057,23.063,12.5865,1.0,3.2,70.04,10.69,-
+8192,32,lb2_norm_pf,lb,2,last_loop,3,FULL_DECODE_ONLY,True,full_attn,2,3541.313,3557.321,12.436,1.0211,9.036,12.5865,1.0,4.87,68.52,10.82,"pf=normal, state=23MiB"
+8192,32,lb3_norm_pf,lb,3,last_loop,3,FULL_DECODE_ONLY,True,full_attn,2,3475.7,3493.088,1.993,1.0403,9.207,12.6392,1.0042,6.41,67.29,13.49,"pf=normal, state=46MiB"
+8192,32,lb4_norm_pf,lb,4,last_loop,3,FULL_DECODE_ONLY,True,full_attn,2,3498.182,3510.406,0.112,1.0336,9.148,12.6392,1.0042,8.07,67.62,15.52,"pf=normal, state=47MiB"
+8192,32,lb4_wf_pf,lb,4,last_loop,3,FULL_DECODE_ONLY,True,full_attn,2,3521.152,3533.678,29.649,1.0269,9.088,12.598,1.0009,8.12,68.1,11.89,"pf=wavefront, state=285MiB"
+16384,32,l1_async,loop,1,last_loop,3,FULL_DECODE_ONLY,True,full_attn,2,2668.709,2680.816,2.707,1.0,11.991,21.5865,1.0,2.75,75.8,8.32,-
+16384,32,l2_async,loop,2,last_loop,3,FULL_DECODE_ONLY,True,full_attn,2,1745.353,1752.173,22.098,1.529,18.336,21.5865,1.0,2.73,76.46,12.98,-
+16384,32,l3_async,loop,3,last_loop,3,FULL_DECODE_ONLY,True,full_attn,2,1293.694,1301.24,9.732,2.0629,24.736,21.5865,1.0,2.72,76.77,18.6,-
+16384,32,l4_async,loop,4,last_loop,3,FULL_DECODE_ONLY,True,full_attn,2,1017.508,1022.065,4.153,2.6228,31.45,21.5865,1.0,2.68,76.0,23.33,-
+16384,32,lb2_norm_pf,lb,2,last_loop,3,FULL_DECODE_ONLY,True,full_attn,2,2675.21,2687.303,17.314,0.9976,11.962,21.5865,1.0,4.19,75.99,18.76,"pf=normal, state=23MiB"
+16384,32,lb3_norm_pf,lb,3,last_loop,3,FULL_DECODE_ONLY,True,full_attn,2,2599.981,2611.852,0.802,1.0264,12.308,21.6392,1.0024,5.46,73.86,23.12,"pf=normal, state=46MiB"
+16384,32,lb4_norm_pf,lb,4,last_loop,3,FULL_DECODE_ONLY,True,full_attn,2,2632.456,2642.092,34.558,1.0138,12.157,21.6392,1.0024,6.93,74.71,28.16,"pf=normal, state=47MiB"
+16384,32,lb4_wf_pf,lb,4,last_loop,3,FULL_DECODE_ONLY,True,full_attn,2,2627.86,2637.7,32.937,1.0155,12.178,21.598,1.0005,6.92,74.61,25.65,"pf=wavefront, state=285MiB"
+32768,16,l1_async,loop,1,last_loop,3,FULL_DECODE_ONLY,True,full_attn,2,1426.762,1433.172,21.745,1.0,11.216,19.7935,1.0,1.82,76.09,9.24,-
+32768,16,l2_async,loop,2,last_loop,3,FULL_DECODE_ONLY,True,full_attn,2,924.69,929.69,12.682,1.543,17.305,19.7935,1.0,1.8,76.14,14.45,-
+32768,16,l3_async,loop,3,last_loop,3,FULL_DECODE_ONLY,True,full_attn,2,673.107,676.953,6.756,2.1197,23.771,19.7935,1.0,1.76,74.94,20.79,-
+32768,16,l4_async,loop,4,last_loop,3,FULL_DECODE_ONLY,True,full_attn,2,543.785,545.203,2.134,2.6238,29.424,19.7935,1.0,1.79,76.05,26.03,-
+32768,16,lb2_norm_pf,lb,2,last_loop,3,FULL_DECODE_ONLY,True,full_attn,2,1414.578,1421.603,1.171,1.0086,11.311,19.7935,1.0,2.76,75.48,19.0,"pf=normal, state=23MiB"
+32768,16,lb3_norm_pf,lb,3,last_loop,3,FULL_DECODE_ONLY,True,full_attn,2,1379.856,1387.226,5.199,1.034,11.595,19.8199,1.0013,3.62,73.66,26.15,"pf=normal, state=46MiB"
+32768,16,lb4_norm_pf,lb,4,last_loop,3,FULL_DECODE_ONLY,True,full_attn,2,1394.616,1400.518,7.362,1.023,11.473,19.8199,1.0013,4.59,74.36,32.81,"pf=normal, state=46MiB"
+32768,16,lb4_wf_pf,lb,4,last_loop,3,FULL_DECODE_ONLY,True,full_attn,2,1389.12,1394.26,0.983,1.0271,11.518,19.8018,1.0004,4.57,74.04,26.97,"pf=wavefront, state=165MiB"

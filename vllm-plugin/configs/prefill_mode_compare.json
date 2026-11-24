@@ -1,0 +1,19 @@
+{
+  "description": "4-GPU fair comparison of Normal Loop=K Prefill -> LB-K Decode (LB-2/3/4) vs. Wavefront Prefill (LB-4) vs. Ordinary Loop=1..4 across 8K/b32, 16K/b32, and 32K/b16 (all torch.compile mode=3, async=True, stock vllm 0.26.0 auto-overlay).",
+  "repeats": 2,
+  "scenarios": [
+    {"context": 8192, "batch": 32, "warmup": 12, "steps": 120, "gpu_memory_utilization": 0.90},
+    {"context": 16384, "batch": 32, "warmup": 12, "steps": 120, "gpu_memory_utilization": 0.90},
+    {"context": 32768, "batch": 16, "warmup": 12, "steps": 120, "gpu_memory_utilization": 0.90}
+  ],
+  "methods": [
+    {"name": "l1_async", "kind": "loop", "loops": 1, "kv_policy": "last_loop", "compile_mode": 3, "graph_mode": "FULL_DECODE_ONLY", "async_scheduling": true},
+    {"name": "l2_async", "kind": "loop", "loops": 2, "kv_policy": "last_loop", "compile_mode": 3, "graph_mode": "FULL_DECODE_ONLY", "async_scheduling": true},
+    {"name": "l3_async", "kind": "loop", "loops": 3, "kv_policy": "last_loop", "compile_mode": 3, "graph_mode": "FULL_DECODE_ONLY", "async_scheduling": true},
+    {"name": "l4_async", "kind": "loop", "loops": 4, "kv_policy": "last_loop", "compile_mode": 3, "graph_mode": "FULL_DECODE_ONLY", "async_scheduling": true},
+    {"name": "lb2_norm_pf", "kind": "lb", "loops": 2, "kv_policy": "last_loop", "compile_mode": 3, "graph_mode": "FULL_DECODE_ONLY", "lb_prefill_mode": "normal", "lb_sparse": "full_attn", "async_scheduling": true},
+    {"name": "lb3_norm_pf", "kind": "lb", "loops": 3, "kv_policy": "last_loop", "compile_mode": 3, "graph_mode": "FULL_DECODE_ONLY", "lb_prefill_mode": "normal", "lb_sparse": "full_attn", "async_scheduling": true},
+    {"name": "lb4_norm_pf", "kind": "lb", "loops": 4, "kv_policy": "last_loop", "compile_mode": 3, "graph_mode": "FULL_DECODE_ONLY", "lb_prefill_mode": "normal", "lb_sparse": "full_attn", "async_scheduling": true},
+    {"name": "lb4_wf_pf", "kind": "lb", "loops": 4, "kv_policy": "last_loop", "compile_mode": 3, "graph_mode": "FULL_DECODE_ONLY", "lb_prefill_mode": "wavefront", "lb_sparse": "full_attn", "lb_prefill_chunk": 128, "async_scheduling": true}
+  ]
+}

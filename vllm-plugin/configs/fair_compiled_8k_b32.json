@@ -1,0 +1,28 @@
+{
+  "description": "Strict 100% fair compiled comparison at 8K/batch=32: ALL methods use torch.compile(mode=3), VLLM_BATCH_INVARIANT=0 (FA3 Split-KV enabled), sync scheduling, real Dory-4B BF16 weights, frozen real corpus, and prefill barrier.",
+  "repeats": 2,
+  "scenarios": [
+    {
+      "context": 8192,
+      "batch": 32,
+      "warmup": 12,
+      "steps": 120,
+      "spec_steps": 32,
+      "gpu_memory_utilization": 0.90,
+      "spec_gpu_memory_utilization": 0.96
+    }
+  ],
+  "methods": [
+    {"name": "l1_last", "kind": "loop", "loops": 1, "kv_policy": "last_loop", "compile_mode": 3, "graph_mode": "FULL_DECODE_ONLY"},
+    {"name": "l2_last", "kind": "loop", "loops": 2, "kv_policy": "last_loop", "compile_mode": 3, "graph_mode": "FULL_DECODE_ONLY"},
+    {"name": "l3_last", "kind": "loop", "loops": 3, "kv_policy": "last_loop", "compile_mode": 3, "graph_mode": "FULL_DECODE_ONLY"},
+    {"name": "l4_last", "kind": "loop", "loops": 4, "kv_policy": "last_loop", "compile_mode": 3, "graph_mode": "FULL_DECODE_ONLY"},
+    {"name": "l2_per", "kind": "loop", "loops": 2, "kv_policy": "per_loop", "compile_mode": 3, "graph_mode": "FULL_DECODE_ONLY"},
+    {"name": "l3_per", "kind": "loop", "loops": 3, "kv_policy": "per_loop", "compile_mode": 3, "graph_mode": "FULL_DECODE_ONLY"},
+    {"name": "l4_per", "kind": "loop", "loops": 4, "kv_policy": "per_loop", "compile_mode": 3, "graph_mode": "FULL_DECODE_ONLY"},
+    {"name": "lb2_full_attn", "kind": "lb", "loops": 2, "kv_policy": "last_loop", "compile_mode": 3, "graph_mode": "FULL_DECODE_ONLY", "lb_sparse": "full_attn", "lb_prefill_chunk": 128},
+    {"name": "lb3_full_attn", "kind": "lb", "loops": 3, "kv_policy": "last_loop", "compile_mode": 3, "graph_mode": "FULL_DECODE_ONLY", "lb_sparse": "full_attn", "lb_prefill_chunk": 128},
+    {"name": "lb4_full_attn", "kind": "lb", "loops": 4, "kv_policy": "last_loop", "compile_mode": 3, "graph_mode": "FULL_DECODE_ONLY", "lb_sparse": "full_attn", "lb_prefill_chunk": 128},
+    {"name": "spec_l1_l4", "kind": "spec", "loops": 4, "kv_policy": "per_loop", "compile_mode": 3, "graph_mode": "FULL_AND_PIECEWISE", "num_spec_tokens": 4, "share_weights": true, "hybrid_cache": true}
+  ]
+}

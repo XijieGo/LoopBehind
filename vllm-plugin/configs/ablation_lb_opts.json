@@ -1,0 +1,31 @@
+{
+  "description": "Controlled ablation of Loop-Behind LB-4 optimizations on 8K/batch=32 and 16K/batch=32 (all torch.compile mode=3).",
+  "repeats": 2,
+  "scenarios": [
+    {
+      "context": 8192,
+      "batch": 32,
+      "warmup": 12,
+      "steps": 120,
+      "gpu_memory_utilization": 0.90
+    },
+    {
+      "context": 16384,
+      "batch": 32,
+      "warmup": 12,
+      "steps": 120,
+      "gpu_memory_utilization": 0.90
+    }
+  ],
+  "methods": [
+    {"name": "l1_sync", "kind": "loop", "loops": 1, "kv_policy": "last_loop", "compile_mode": 3, "graph_mode": "FULL_DECODE_ONLY", "async_scheduling": false},
+    {"name": "l4_sync", "kind": "loop", "loops": 4, "kv_policy": "last_loop", "compile_mode": 3, "graph_mode": "FULL_DECODE_ONLY", "async_scheduling": false},
+    {"name": "lb4_dense_sync", "kind": "lb", "loops": 4, "kv_policy": "last_loop", "compile_mode": 3, "graph_mode": "FULL_DECODE_ONLY", "lb_sparse": "none", "lb_prefill_chunk": 128, "async_scheduling": false},
+    {"name": "lb4_rows_sync", "kind": "lb", "loops": 4, "kv_policy": "last_loop", "compile_mode": 3, "graph_mode": "FULL_DECODE_ONLY", "lb_sparse": "rows", "lb_prefill_chunk": 128, "async_scheduling": false},
+    {"name": "lb4_full_attn_sync", "kind": "lb", "loops": 4, "kv_policy": "last_loop", "compile_mode": 3, "graph_mode": "FULL_DECODE_ONLY", "lb_sparse": "full_attn", "lb_prefill_chunk": 128, "async_scheduling": false},
+    {"name": "l1_async", "kind": "loop", "loops": 1, "kv_policy": "last_loop", "compile_mode": 3, "graph_mode": "FULL_DECODE_ONLY", "async_scheduling": true},
+    {"name": "l4_async", "kind": "loop", "loops": 4, "kv_policy": "last_loop", "compile_mode": 3, "graph_mode": "FULL_DECODE_ONLY", "async_scheduling": true},
+    {"name": "lb3_full_attn_async", "kind": "lb", "loops": 3, "kv_policy": "last_loop", "compile_mode": 3, "graph_mode": "FULL_DECODE_ONLY", "lb_sparse": "full_attn", "lb_prefill_chunk": 128, "async_scheduling": true},
+    {"name": "lb4_full_attn_async", "kind": "lb", "loops": 4, "kv_policy": "last_loop", "compile_mode": 3, "graph_mode": "FULL_DECODE_ONLY", "lb_sparse": "full_attn", "lb_prefill_chunk": 128, "async_scheduling": true}
+  ]
+}

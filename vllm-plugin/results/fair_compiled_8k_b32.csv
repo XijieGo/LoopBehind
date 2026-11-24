@@ -1,0 +1,12 @@
+context,batch,method,kind,loops,kv_policy,compile_mode,graph_mode,async_scheduling,lb_sparse,repeats,med_tok_s,tok_s_mean,tok_s_sd,rel_time_vs_l1,median_step_ms,used_kv_gib,rel_kv_vs_l1,mfu_pct,mbu_pct,prefill_s,notes
+8192,32,l1_last,loop,1,last_loop,3,FULL_DECODE_ONLY,False,full_attn,2,2977.382,2964.365,2.408,1.0,10.748,12.5865,1.0,2.68,57.1,4.05,-
+8192,32,l2_last,loop,2,last_loop,3,FULL_DECODE_ONLY,False,full_attn,2,2066.359,1956.744,4.313,1.4409,15.489,12.5865,1.0,2.68,57.95,6.24,-
+8192,32,l2_per,loop,2,per_loop,3,FULL_DECODE_ONLY,False,full_attn,2,2056.212,2049.433,0.689,1.448,15.563,19.579,1.5556,2.81,60.7,6.35,-
+8192,32,l3_last,loop,3,last_loop,3,FULL_DECODE_ONLY,False,full_attn,2,1572.53,1553.617,22.119,1.8934,20.349,12.5865,1.0,2.85,62.1,8.64,-
+8192,32,l3_per,loop,3,per_loop,3,FULL_DECODE_ONLY,False,full_attn,2,1554.282,1550.404,1.905,1.9156,20.588,26.5715,2.1111,2.84,61.97,8.5,-
+8192,32,l4_last,loop,4,last_loop,3,FULL_DECODE_ONLY,False,full_attn,2,1279.094,1207.433,73.0,2.3277,25.022,12.5865,1.0,2.78,60.76,11.01,-
+8192,32,l4_per,loop,4,per_loop,3,FULL_DECODE_ONLY,False,full_attn,2,1294.603,1251.545,1.363,2.2998,24.718,33.564,2.6667,2.88,62.98,10.7,-
+8192,32,lb2_full_attn,lb,2,last_loop,3,FULL_DECODE_ONLY,False,full_attn,2,2873.728,2717.661,174.265,1.0361,11.136,12.5865,1.0,3.72,52.35,7.0,state=63MiB
+8192,32,lb3_full_attn,lb,3,last_loop,3,FULL_DECODE_ONLY,False,full_attn,2,2648.46,2578.984,268.145,1.1242,12.107,12.5865,1.0,4.73,49.69,10.38,state=205MiB
+8192,32,lb4_full_attn,lb,4,last_loop,3,FULL_DECODE_ONLY,False,full_attn,2,2817.402,2811.693,61.692,1.0568,11.361,12.5865,1.0,6.46,54.18,11.85,state=285MiB
+8192,32,spec_l1_l4,spec,4,per_loop,3,FULL_AND_PIECEWISE,False,full_attn,2,1911.621,1911.342,9.755,1.5575,67.516,46.3076,3.6791,4.39,60.39,19.32,acc=75.8%

@@ -1,0 +1,18 @@
+{
+  "description": "High-MBU memory-bandwidth-bound sweep (8K/b64, 16K/b32, 32K/b16) comparing compiled async Loop=1..4 vs LB-2/LB-3/LB-4 (sparse full_attn). Demonstrates 1.00x KV memory and ~1.00x Loop=1 decode latency where spec-self exceeds 80GB VRAM.",
+  "repeats": 2,
+  "scenarios": [
+    {"context": 8192, "batch": 64, "warmup": 12, "steps": 120, "gpu_memory_utilization": 0.92},
+    {"context": 16384, "batch": 32, "warmup": 12, "steps": 120, "gpu_memory_utilization": 0.92},
+    {"context": 32768, "batch": 16, "warmup": 12, "steps": 120, "gpu_memory_utilization": 0.92}
+  ],
+  "methods": [
+    {"name": "l1_async", "kind": "loop", "loops": 1, "kv_policy": "last_loop", "compile_mode": 3, "graph_mode": "FULL_DECODE_ONLY", "async_scheduling": true},
+    {"name": "l2_async", "kind": "loop", "loops": 2, "kv_policy": "last_loop", "compile_mode": 3, "graph_mode": "FULL_DECODE_ONLY", "async_scheduling": true},
+    {"name": "l3_async", "kind": "loop", "loops": 3, "kv_policy": "last_loop", "compile_mode": 3, "graph_mode": "FULL_DECODE_ONLY", "async_scheduling": true},
+    {"name": "l4_async", "kind": "loop", "loops": 4, "kv_policy": "last_loop", "compile_mode": 3, "graph_mode": "FULL_DECODE_ONLY", "async_scheduling": true},
+    {"name": "lb2_async", "kind": "lb", "loops": 2, "kv_policy": "last_loop", "compile_mode": 3, "graph_mode": "FULL_DECODE_ONLY", "lb_sparse": "full_attn", "lb_prefill_chunk": 128, "async_scheduling": true},
+    {"name": "lb3_async", "kind": "lb", "loops": 3, "kv_policy": "last_loop", "compile_mode": 3, "graph_mode": "FULL_DECODE_ONLY", "lb_sparse": "full_attn", "lb_prefill_chunk": 128, "async_scheduling": true},
+    {"name": "lb4_async", "kind": "lb", "loops": 4, "kv_policy": "last_loop", "compile_mode": 3, "graph_mode": "FULL_DECODE_ONLY", "lb_sparse": "full_attn", "lb_prefill_chunk": 128, "async_scheduling": true}
+  ]
+}
