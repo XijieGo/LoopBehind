@@ -1,0 +1,18 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "loopbehind-dory-interventions"
+version = "0.1.0"
+description = "Decoupled loop readout and recurrent KV interventions for Dory-4B"
+readme = "README.md"
+requires-python = ">=3.10"
+license = "Apache-2.0"
+dependencies = ["vllm==0.26.0"]
+
+[project.entry-points."vllm.general_plugins"]
+loopbehind_selfcache = "loopbehind_dory.selfcache:register"
+
+[tool.setuptools.packages.find]
+include = ["loopbehind_dory"]

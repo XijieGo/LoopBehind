@@ -12,9 +12,9 @@
 
 </div>
 
-> **Code Release Status**
-> - ✅ **Available now ([`vllm-plugin/`](vllm-plugin/))**: Ready-to-deploy vLLM plugin for **Loop-Behind (`LB`) Decoding** ($L \in \{2, 3, 4\}$), our **Self-Speculative Decoding (`spec-self`)** baseline, and the single-H100 speed benchmarking suite.
-> - 🚧 **Coming within 2–3 days**: We are cleaning up and organizing the remaining research code—including decoupled intervention experiments ($\mathrm{L}_1[\mathrm{KV}_2]$ / $\mathrm{L}_2[\mathrm{KV}_1]$), 12-benchmark Dory-4B evaluation pipelines, and Huginn-0125 / Ouro-1.4B analysis scripts—and will release the full codebase shortly.
+> **Code**
+> - [`vllm-plugin/`](vllm-plugin/): Loop-Behind (`LB-2`, `LB-3`, `LB-4`), self-speculative decoding, and H100 speed benchmarks.
+> - [`dory-interventions/`](dory-interventions/): Dory-4B decoupled loop interventions ($\mathrm{L}_1[\mathrm{KV}_2]$ and $\mathrm{L}_2[\mathrm{KV}_1]$), with setup and a generation example.
 
 ---
 
@@ -72,7 +72,7 @@ The same asymmetry holds on **Huginn-0125** ($\mathrm{L}_8[\mathrm{KV}_{16}] = 5
 
 ## Deploying Loop-Behind in vLLM
 
-Our ready-to-use vLLM plugin (supporting stock `vllm >= 0.26.0` with zero modifications to `site-packages/vllm`) is available right now under [`vllm-plugin/`](vllm-plugin/):
+The deployment plugin in [`vllm-plugin/`](vllm-plugin/) runs with a compatible vLLM installation that includes Dory support. The plugin itself does not modify `site-packages/vllm`.
 
 ```bash
 pip install "git+https://github.com/XijieGo/LoopBehind.git#subdirectory=vllm-plugin"
@@ -85,9 +85,9 @@ See [`vllm-plugin/README.md`](vllm-plugin/README.md) for Python API examples, `v
 
 ```text
 LoopBehind/
-├── assets/          # Paper figures
-├── vllm-plugin/     # Ready-to-deploy vLLM plugin (LB-2/3/4, Self-Spec, H100 benchmarks)
-└── ...              # Decoupled intervention, evaluation & Huginn/Ouro scripts (coming in 2–3 days)
+├── assets/               # Paper figures
+├── dory-interventions/   # L1[KV2] and L2[KV1] on Dory-4B
+└── vllm-plugin/          # Loop-Behind, self-speculative decoding, and speed benchmarks
 ```
 
 ## Citation

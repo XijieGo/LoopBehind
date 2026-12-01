@@ -6,7 +6,7 @@
 
 Official vLLM deployment plugin for **[Loop Behind: Rethinking Where Extra Loops Pay Off in Looped Language Models](https://xijiegong.com/loopbehind.pdf)** (*Xijie Gong, Tonghan Wang*).
 
-**Loop-Behind (`LB-K`)** accelerates recurrent / looped Transformers (e.g., [Dory-4B](https://huggingface.co/nvidia/NVIDIA-Nemotron-Labs-Dory1.0-4B-BF16)) on **stock vLLM** by pipelining $K-1$ in-flight pending tokens with 1 newly admitted token in a single wavefront pass.
+**Loop-Behind (`LB-K`)** accelerates recurrent / looped Transformers (e.g., [Dory-4B](https://huggingface.co/nvidia/NVIDIA-Nemotron-Labs-Dory1.0-4B-BF16)) on **vLLM** by pipelining $K-1$ in-flight pending tokens with 1 newly admitted token in a single wavefront pass.
 
 In memory-bandwidth-bound decoding (long context or large batch), **LB-2, LB-3, and LB-4 match `Loop=1` decode latency (`1.000×–1.050×`)** while executing full $K$-loop recurrent depth, achieving **`2.50×–2.56×` speedup over standard `Loop=4`** at **`1.00×` KV cache memory** (vs. `3.68×` KV for self-speculative decoding).
 
@@ -14,7 +14,7 @@ In memory-bandwidth-bound decoding (long context or large batch), **LB-2, LB-3, 
 
 ## Key Highlights
 
-- **One-command `pip install` & non-invasive stock-vLLM overlay**: never modifies `site-packages/vllm`. Automatically detects your installed `vllm`, applies 5 regex-resilient structural patches, and caches an isolated symlink overlay in `~/.cache/loop-behind/`.
+- **One-command `pip install` & isolated vLLM overlay**: never modifies `site-packages/vllm`. Automatically detects your installed `vllm`, applies 5 regex-resilient structural patches, and caches an isolated symlink overlay in `~/.cache/loop-behind/`.
 - **Multi-vLLM-version safety**: built-in `loop-behind doctor` dry-runs and syntax-checks all patch anchors against your installed vLLM; cache fingerprints automatically invalidate if you upgrade vLLM.
 - **Full `torch.compile(mode=3)` + `FULL_DECODE_ONLY` CUDA Graphs**: opaque custom ops (`torch.ops.vllm.dory_lb_*`) + persistent GPU buffers + zero-padding sparse prelude/coda FlashAttention-3 (`sparse="full_attn"`).
 - **Decode-only Loop-Behind (`prefill_mode="normal"`, default) + optional end-to-end wavefront (`prefill_mode="wavefront"`)**: runs standard `Loop=K` prefill at full token budget (exact `Loop=K` prompt KV & first-token logits, ~10× smaller state buffer, `Loop=K`-speed prefill) and switches seamlessly to compiled `FULL` CUDA Graph `LB-K` execution during decode.
@@ -26,6 +26,8 @@ In memory-bandwidth-bound decoding (long context or large batch), **LB-2, LB-3, 
 ## Quickstart
 
 ### 1. Install
+
+Use a vLLM installation with Dory support. If your vLLM build does not include Dory, install the pinned wheel and apply the patch as shown in the [Dory setup instructions](../dory-interventions/README.md#install).
 
 ```bash
 # Install into your existing vLLM Python environment (does NOT overwrite vLLM)
