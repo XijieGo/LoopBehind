@@ -6,7 +6,8 @@
 
 *College of AI, Tsinghua University*
 
-[![Paper](https://img.shields.io/badge/Paper-PDF-b31b1b.svg)](https://xijiegong.com/loopbehind.pdf)
+[![Preprint](https://img.shields.io/badge/Preprint-DOI-b31b1b.svg)](https://doi.org/10.20944/preprints202612.0250.v1)
+[![Author PDF](https://img.shields.io/badge/Author-PDF-555.svg)](https://xijiegong.com/loopbehind.pdf)
 [![vLLM Plugin](https://img.shields.io/badge/vLLM-Deployment%20Plugin-1f6feb.svg)](vllm-plugin/)
 [![License](https://img.shields.io/badge/License-Apache--2.0-green.svg)](LICENSE)
 
@@ -92,15 +93,16 @@ LoopBehind/
 
 ## Citation
 
-If you find this work helpful, please consider citing our paper:
+Please cite the [Preprints.org version (v1)](https://www.preprints.org/manuscript/202612.0250/v1):
 
 ```bibtex
 @misc{gong2026loopbehind,
   title  = {{Loop Behind}: Rethinking Where Extra Loops Pay Off in Looped Language Models},
-  author = {Xijie Gong and Tonghan Wang},
+  author = {Gong, Xijie and Wang, Tonghan},
   year   = {2026},
-  note   = {Preprint},
-  url    = {https://xijiegong.com/loopbehind.pdf}
+  note   = {Preprint, Preprints.org},
+  doi    = {10.20944/preprints202612.0250.v1},
+  url    = {https://doi.org/10.20944/preprints202612.0250.v1}
 }
 ```
 
